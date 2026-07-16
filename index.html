@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Floppy Bird</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Game Canvas -->
+        <canvas id="game-canvas"></canvas>
+        <!-- Score HUD -->
+        <div id="hud" class="hidden">
+            <div class="score-card">
+                <span class="label">SCORE</span>
+                <span id="score-val">0</span>
+            </div>
+            <div class="score-card">
+                <span class="label">BEST</span>
+                <span id="best-val">0</span>
+            </div>
+        </div>
+        <!-- Start Screen Overlay -->
+        <div id="start-screen" class="overlay active">
+            <div class="glass-panel">
+                <h1 class="game-title">FLOPPY<span class="highlight">BIRD</span></h1>
+                <p class="subtitle">Steer the bird through the gaps between pairs of pipes.</p>
+                <div class="instruction-box">
+                    <p>Press <span class="key">SPACE</span> or <span class="key">TAP</span> to jump</p>
+                </div>
+                <button id="start-btn" class="glow-button">PLAY GAME</button>
+            </div>
+        </div>
+        <!-- Game Over Screen Overlay -->
+        <div id="game-over-screen" class="overlay hidden">
+            <div class="glass-panel">
+                <h2 class="game-over-title">GAME OVER</h2>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <span class="stat-label">Final Score</span>
+                        <span id="final-score" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Best Score</span>
+                        <span id="final-best" class="stat-value">0</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="glow-button">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

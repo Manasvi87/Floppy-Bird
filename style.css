@@ -1,0 +1,215 @@
+/* Design System & Variables */
+:root {
+    --bg-sky: #70c5cf;
+    --primary-green: #73c732;
+    --dark-green: #5c9e29;
+    --accent-orange: #e86100;
+    --retro-board: #ded895;
+    --retro-board-border: #543847;
+    --text-dark: #543847;
+    --text-white: #ffffff;
+    --font-family: 'Outfit', sans-serif;
+}
+* {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-select: none;
+}
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-sky);
+    font-family: var(--font-family);
+    color: var(--text-dark);
+}
+/* Fullscreen Game Container */
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Game Canvas */
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-sky);
+}
+/* Retro UI Overlays */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    background: rgba(0, 0, 0, 0.15);
+}
+.overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.glass-panel {
+    background: var(--retro-board);
+    border: 4px solid var(--retro-board-border);
+    border-radius: 16px;
+    padding: 30px;
+    width: 90%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 10px 0 rgba(0, 0, 0, 0.15), 0 20px 30px rgba(0, 0, 0, 0.2);
+    transform: translateY(0);
+    animation: floatPanel 4s ease-in-out infinite;
+}
+/* HUD (Score Board) */
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+#hud.hidden {
+    opacity: 0;
+}
+.score-card {
+    background: var(--retro-board);
+    border: 3px solid var(--retro-board-border);
+    padding: 8px 16px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
+}
+.score-card .label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: rgba(84, 56, 71, 0.6);
+    margin-bottom: 2px;
+}
+.score-card span:last-child {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+/* Typography & Titles */
+.game-title {
+    font-size: 2.8rem;
+    font-weight: 800;
+    margin: 0 0 5px 0;
+    color: #ffffff;
+    -webkit-text-stroke: 2px var(--retro-board-border);
+    paint-order: stroke fill;
+    text-shadow: 2px 2px 0 var(--retro-board-border);
+}
+.game-title .highlight {
+    color: #f7d038;
+}
+.subtitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 25px;
+}
+.game-over-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: #f75a38;
+    -webkit-text-stroke: 2px var(--retro-board-border);
+    paint-order: stroke fill;
+    text-shadow: 2px 2px 0 var(--retro-board-border);
+}
+/* Instructions */
+.instruction-box {
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+.key {
+    background: #ffffff;
+    border: 2px solid var(--retro-board-border);
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-weight: bold;
+    box-shadow: 0 2px 0 var(--retro-board-border);
+}
+/* Retro Orange Buttons */
+.glow-button {
+    background: var(--accent-orange);
+    border: 3px solid var(--retro-board-border);
+    color: var(--text-white);
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--retro-board-border);
+    transition: all 0.1s ease;
+    width: 100%;
+    letter-spacing: 0.05em;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.4);
+}
+.glow-button:hover {
+    filter: brightness(1.05);
+}
+.glow-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--retro-board-border);
+}
+/* Stats panel */
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 25px;
+    border: 2px solid var(--retro-board-border);
+}
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.stat-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: rgba(84, 56, 71, 0.7);
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-dark);
+}
+/* Animations */
+@keyframes floatPanel {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
